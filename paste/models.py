@@ -3,7 +3,6 @@ import secrets
 from django.contrib.auth.hashers import make_password
 
 def generate_unique_slug():
-    # Generates a random 8-character alphanumeric string
     return secrets.token_urlsafe(6)
 
 class Paste(models.Model):
@@ -25,7 +24,6 @@ class Paste(models.Model):
             self.password = make_password(self.password)
 
         if not self.slug:
-            # Keep generating until a unique one is found
             self.slug = generate_unique_slug()
             while Paste.objects.filter(slug=self.slug).exists():
                 self.slug = generate_unique_slug()

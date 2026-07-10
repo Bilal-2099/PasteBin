@@ -1,0 +1,14 @@
+services:
+  server:
+    build:
+      context: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # 1. Mount your entire local directory to the container workspace
+      - .:/app
+      # 2. Add an anonymous volume to prevent permission errors on cache files
+      - /app/__pycache__/
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python manage.py runserver 0.0.0.0:8000

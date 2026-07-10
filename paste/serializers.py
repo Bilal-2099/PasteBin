@@ -4,7 +4,6 @@ from datetime import datetime
 from .models import Paste
 
 class PasteSerializer(serializers.ModelSerializer):
-    # Make owner read-only so the frontend can't spoof who created it
     owner = serializers.ReadOnlyField(source='owner.email') 
     password = serializers.CharField(write_only=True, required=False, allow_blank=True, allow_null=True)
     is_expired = serializers.SerializerMethodField()

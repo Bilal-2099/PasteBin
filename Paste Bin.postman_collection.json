@@ -1,0 +1,341 @@
+{
+  "info": {
+    "_postman_id": "e2e2e696-7bb9-4196-8403-5cdf6a092f51",
+    "name": "Paste Bin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52884710"
+  },
+  "item": [
+    {
+      "name": "Acc",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"robin@gmail.com\",\r\n    \"password\": \"robin\",\r\n    \"name\": \"Dick\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/acc/register/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "acc",
+                "register",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"robin@gmail.com\",\r\n    \"password\": \"robin\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/acc/token/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "acc",
+                "token",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{bearer_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refresh\": \"refresh_token\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/acc/logout/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "acc",
+                "logout",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"refresh\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/acc/refresh/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "acc",
+                "refresh",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Paste",
+      "item": [
+        {
+          "name": "Create Paste",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer ",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"first paste\",\r\n    \"content\": \"This is just 'Hello World'\",\r\n    \"language\": \"Text\",\r\n    \"password\": \"Knight\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/paste/pastes/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "paste",
+                "pastes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Paste",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer ",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/paste/pastes/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "paste",
+                "pastes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My Paste",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgzNjMyOTkxLCJpYXQiOjE3ODM2MjkzOTEsImp0aSI6IjEwMDhkNTAwMGI0MjQxZDg5ZDMyZDdmMTY5OTQwNGUyIiwidXNlcl9pZCI6IjIifQ.1iaUudiBgwLrUFloOg81KDsOLUTeTDt2Ji0F78v1j8M",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{BaseURL}}/paste/pastes/my-pastes/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "paste",
+                "pastes",
+                "my-pastes",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update_Delete",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_service_role_api_key_1duj}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"first paste\",\r\n    \"content\": \"This is just 'Hello World'\",\r\n    \"language\": \"Text\",\r\n    \"expires_at\": \"8:9:2026\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/paste/pastes/slug_id/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "paste",
+                "pastes",
+                "slug_id",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unlock Paste",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_service_role_api_key_1duj}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BaseURL}}/paste/pastes/slug_id/unlock/",
+              "host": [
+                "{{BaseURL}}"
+              ],
+              "path": [
+                "paste",
+                "pastes",
+                "slug_id",
+                "unlock",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "supabase_service_role_api_key_04bp",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0jmq",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0vin",
+      "secret": true
+    }
+  ]
+}

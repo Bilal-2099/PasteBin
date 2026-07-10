@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+from decouple import config
+import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -37,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'acc',
@@ -63,6 +67,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
@@ -84,6 +89,18 @@ DATABASES = {
     }
 }
 
+# For Postgres
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': config('Database'),
+#         'USER': config('Database_user'),
+#         'PASSWORD': config('Database_pass'),
+#         'HOST': config('Database_host',  default='localhost'),
+#         'PORT': config('Database_port',  default='5432'),
+#     }
+# }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -124,12 +141,34 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
+
+
 USE_TZ = True
 
 REST_FRAMEWORK = {
+    # Direct DRF to use drf-spectacular for generating schemas
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    )
+    ),
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle'
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '5/minute',
+        'user': '20/minute',
+    }
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'My Awesome Django API',
+    'DESCRIPTION': 'Detailed description of your endpoints and usage.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'SWAGGER_UI_DIST': 'SIDECAR',  # Requires drf-spectacular-sidecar
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
 }
 
 # Static files (CSS, JavaScript, Images)
